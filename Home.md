@@ -26,3 +26,5 @@ or earn. Each flow can get its own price, for example:
 ## Pages
 
 - [[How the flows are calculated]]
+- [[Sensors]]
+- [[Cost calculation]]

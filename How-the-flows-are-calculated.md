@@ -12,6 +12,16 @@ energy each of them measured in the current quarter of an hour:
 Grid import and export are **netted** per quarter: if you imported 0.3 kWh and
 exported 0.1 kWh in the same quarter, the calculation uses 0.2 kWh import and 0 export.
 
+The flows are recalculated on every change of a source sensor. Sensors in Wh or MWh
+are converted to kWh.
+
+- **Meter resets**: a reset (for example a daily solar counter at midnight) is detected
+  when the value drops below half of the previous value. Smaller drops are ignored as
+  noise.
+- **Restarts**: after a restart within the same quarter the counters continue where
+  they were. Energy measured while Home Assistant was down in another quarter is not
+  assigned.
+
 > Because everything is aggregated per 15 minutes the result is not 100% exact.
 > Within one quarter the integration cannot see, for example, that the battery was
 > charged from solar first and later discharged to the house. Shorter periods would

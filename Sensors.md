@@ -42,6 +42,4 @@ state class `total`, currency of Home Assistant.
 `grid_battery`, `battery_home` or `battery_grid`.
 
 The name starts with the sign of the Home Assistant currency, for example
-"€ day – Grid to home". Before 0.6.0 the entity ids were `sensor.ef_cost_*`; they are
-renamed automatically (history and statistics move along), unless you changed the
-entity id yourself.
+"€ day – Grid to home".

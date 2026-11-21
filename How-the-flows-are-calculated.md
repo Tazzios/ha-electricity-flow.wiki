@@ -1,6 +1,6 @@
 # How the flows are calculated
 
-## Input per quarter
+## Input
 
 The integration reads cumulative energy sensors (kWh) and keeps track of how much
 energy each of them measured in the current quarter of an hour:
@@ -60,7 +60,6 @@ integration therefore assumes a fixed priority.
 1. **Grid → battery**: battery charging that solar did not cover.
 2. **Grid → home**: household consumption not covered by solar or battery.
 
-All results are rounded to 3 decimals.
 
 ## Try it in the template editor
 
@@ -142,7 +141,3 @@ Battery → grid: {{ battery_to_grid | round(3) }}
 | House | 0.4 + 0.1 = 0.5 |
 | Battery → home | 0.4 |
 | Grid → home | 0.1 |
-
-If a result looks strange, first check whether the input is realistic, for example a
-battery that charges and discharges a lot in the same quarter, or a meter that reports
-in Wh while you expect kWh.

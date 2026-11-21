@@ -64,18 +64,20 @@ integration therefore assumes a fixed priority.
 ## Try it in the template editor
 
 You can play with the calculation in Home Assistant under
-**Developer tools → Template**. Paste the code below and change the four values at
-the top (kWh in one quarter; `grid_power` is positive for import, negative for export).
+**Developer tools → Template**. Paste the code below and change the five values at
+the top (kWh measured in one quarter of an hour).
 
 ```jinja
 {% set solar_production = 0.500 | float(0) %}
-{% set grid_power = 0.000 | float(0) %}
+{% set grid_import_measured = 0.000 | float(0) %}
+{% set grid_export_measured = 0.000 | float(0) %}
 {% set battery_charge = 0.00 | float(0) %}
 {% set battery_discharge = 0.200 | float(0) %}
 
-{# --- Split grid import/export --- #}
-{% set grid_import = max(grid_power, 0) %}
-{% set grid_export = max(-grid_power, 0) %}
+{# --- Net grid import/export per quarter --- #}
+{% set grid_net = grid_import_measured - grid_export_measured %}
+{% set grid_import = max(grid_net, 0) %}
+{% set grid_export = max(-grid_net, 0) %}
 
 {# --- Derive house consumption --- #}
 {% set house_consumption = max(
@@ -113,6 +115,7 @@ the top (kWh in one quarter; `grid_power` is positive for import, negative for e
 ) %}
 
 {# --- RESULTS --- #}
+Grid net: {{ grid_net | round(3) }}
 House: {{ house_consumption | round(3) }}
 Solar → home: {{ solar_to_home | round(3) }}
 Solar → battery: {{ solar_to_battery | round(3) }}

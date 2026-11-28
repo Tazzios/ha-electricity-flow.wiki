@@ -11,7 +11,8 @@ Installation and configuration are described in the
 ## Why
 
 The main use case is calculating what solar panels and a home battery actually save
-or earn. Each flow can get its own price, for example:
+or earn. Each flow can get its own price, set on the device the energy comes from
+(grid, solar set or battery), for example:
 
 | Flow | Price that makes sense |
 |---|---|

@@ -2,15 +2,17 @@
 
 ## Setting prices
 
-Setup and **Configure** use four pages:
+Every price is set on the device that is the **source** of the flow, with
+**Add device** or the menu of the device on the integration page:
 
-| Page | Meters | Prices |
-|---|---|---|
-| **Grid** | grid import and export | |
-| **Solar** | solar meters | solar → home, solar → grid |
-| **Battery**, group *Charge* | charge meters | solar → battery, grid → battery |
-| **Battery**, group *Discharge* | discharge meters | battery → home, battery → grid |
-| **House** | | house consumption, grid → home |
+| Device | Prices |
+|---|---|
+| **Grid** | grid → home, grid → battery |
+| **Solar set** | solar → home, solar → grid, solar → battery |
+| **Battery** | battery → home, battery → grid |
+
+The House device has no prices: its cost is the sum of solar, grid and battery to home.
+With more than one solar set or battery, each one has its own prices.
 
 Per flow you can set **either** a price entity (for example a dynamic energy price
 sensor) **or** a template that returns the price in currency per kWh, for example:
@@ -22,9 +24,11 @@ sensor) **or** a template that returns the price in currency per kWh, for exampl
 A template is re-rendered whenever the entities it uses change.
 
 Supported units of a price entity: `EUR/kWh`, `EUR/MWh`, `EUR/Wh` and cents
-(`ct/kWh`). An entity without a unit is treated as currency per kWh.
+(`ct/kWh`). Only entities with such a unit can be
+picked; for a price without a unit, use a template.
 
-Leave a field empty for no cost sensors; existing ones are then removed.
+Leave a field empty for no cost sensors; existing ones are then removed. Prices of
+version 0.9 and older are not carried over: set them again on the devices.
 See [[Home]] for which price fits which flow.
 
 ## How it is calculated
@@ -37,6 +41,10 @@ See [[Home]] for which price fits which flow.
   the log). Without any valid price nothing is booked.
 - The quarter 23:45-00:00 counts for the day (and month) it started in; after that the
   totals restart at 0.
+- With more than one solar set or battery, each one's share of a flow is booked at its
+  own price. House = the sum of these costs.
+- The charging of a battery is priced at the price of where the energy came from
+  (solar set or grid). That cost only appears in the total of the battery.
 - Negative prices give negative costs. For export flows (`solar_grid`,
   `battery_grid`) pick a feed-in price; the sensor then shows the revenue.
 - The totals are restored after a restart. The running price average of the current

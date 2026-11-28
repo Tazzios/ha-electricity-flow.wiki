@@ -5,8 +5,8 @@
 The integration reads cumulative energy sensors (kWh) and keeps track of how much
 energy each of them measured in the current quarter of an hour:
 
-- solar production (all solar meters added up)
-- battery charge and battery discharge (all battery meters added up)
+- solar production (the meters of all solar sets added up)
+- battery charge and battery discharge (of all batteries added up)
 - grid import and grid export
 
 Grid import and export are **netted** per quarter: if you imported 0.3 kWh and
@@ -60,6 +60,19 @@ integration therefore assumes a fixed priority.
 1. **Grid → battery**: battery charging that solar did not cover.
 2. **Grid → home**: household consumption not covered by solar or battery.
 
+
+## More than one solar set or battery
+
+The calculation above is done for the installation as a whole. The result is then
+divided over the devices per quarter:
+
+- the solar flows by each solar set's share of the solar production,
+- battery → home and battery → grid by each battery's share of the discharge,
+- solar → battery and grid → battery by each battery's share of the charge,
+- the grid flows all belong to the grid.
+
+The totals therefore stay exactly the same. Within one quarter the integration cannot
+see that one battery charged while another discharged; that is only netted per quarter.
 
 ## Try it in the template editor
 

@@ -3,17 +3,28 @@
 ## Input
 
 The integration reads cumulative energy sensors (kWh) and keeps track of how much
-energy each of them measured in the current quarter of an hour:
+energy each of them measured in every **minute** of the current quarter of an hour:
 
 - solar production (the meters of all solar sets added up)
 - battery charge and battery discharge (of all batteries added up)
 - grid import and grid export
 
-Grid import and export are **netted** per quarter: if you imported 0.3 kWh and
-exported 0.1 kWh in the same quarter, the calculation uses 0.2 kWh import and 0 export.
+The flows are calculated **per minute** and added up per quarter. Grid import and
+export are only netted within one minute: if you boil water on grid power for 5
+minutes and then send solar power to the grid for 5 minutes, you see both grid → home
+and solar → grid, just like your meter and your energy supplier count them. (Up to
+version 0.10 this was netted per quarter.)
 
 The flows are recalculated on every change of a source sensor. Sensors in Wh or MWh
 are converted to kWh.
+
+- **Meters that update at different rates**: the energy of a reading is spread evenly
+  over the time since the previous reading of that meter, but over **at most 5
+  minutes**. An inverter that reports every 3 minutes therefore lines up with a P1
+  meter that reports every second. Home Assistant only writes a new value when it
+  changes, so after a long standstill (solar at night) the first new reading only
+  counts for the last 5 minutes. A reading that arrives just after the start of a
+  quarter is counted in the first minutes of the new quarter.
 
 - **Meter resets**: a reset (for example a daily solar counter at midnight) is detected
   when the value drops below half of the previous value. Smaller drops are ignored as
@@ -22,11 +33,11 @@ are converted to kWh.
   they were. Energy measured while Home Assistant was down in another quarter is not
   assigned.
 
-> Because everything is aggregated per 15 minutes the result is not 100% exact.
-> Within one quarter the integration cannot see, for example, that the battery was
-> charged from solar first and later discharged to the house. Shorter periods would
-> bring other problems (meters that update slowly, more noise), so 15 minutes is a
-> trade-off. It also matches the 15 minute intervals of dynamic energy prices.
+> The result is still not 100% exact. Within one minute the integration cannot see,
+> for example, that the battery was charged from solar first and later discharged to
+> the house. Meters that update less often than every 5 minutes are spread over 5
+> minutes only. Costs are still booked per quarter, which matches the 15 minute
+> intervals of dynamic energy prices.
 
 ## House consumption
 
@@ -64,21 +75,46 @@ integration therefore assumes a fixed priority.
 ## More than one solar set or battery
 
 The calculation above is done for the installation as a whole. The result is then
-divided over the devices per quarter:
+divided over the devices per minute:
 
 - the solar flows by each solar set's share of the solar production,
 - battery → home and battery → grid by each battery's share of the discharge,
 - solar → battery and grid → battery by each battery's share of the charge,
 - the grid flows all belong to the grid.
 
-The totals therefore stay exactly the same. Within one quarter the integration cannot
-see that one battery charged while another discharged; that is only netted per quarter.
+The totals therefore stay exactly the same. Within one minute the integration cannot
+see that one battery charged while another discharged; that is only netted per minute.
+
+## Consumers in the house
+
+A consumer is a device in the house with its own energy meter, for example a car
+charger or a heat pump. Its meter is not part of the calculation above: every minute
+it gets its **share of the house consumption**, with the same mix of sources as the
+house in that minute.
+
+Example of one minute: the house uses 2.0 kWh, 1.5 from solar and 0.5 from the grid.
+The car charger measured 1.0 kWh, half of the house, so it gets 0.75 solar → home and
+0.25 grid → home. The **rest of house** gets the other half.
+
+- The consumers and the rest of the house together are always exactly the house.
+- When the consumers together measured more than the house used in a minute (timing,
+  a meter that is not accurate, or a meter outside the house), they are scaled down to
+  the house consumption and the rest of the house is 0, never negative. If a consumer
+  measures more than 5% too much over a whole day, a repair issue tells you so.
+- A consumer meter is spread like the other meters, over at most 5 minutes. For a
+  meter that updates slowly, set **Maximum spread** on the consumer (1 to 60 minutes)
+  to about the time between two updates. Up to 15 minutes works best: energy of a
+  reading from before the current quarter is counted in its first minutes, and in a
+  quarter where it does not fit in the house it is scaled down.
+- There is no priority (for example "the car gets the solar first"): every consumer
+  gets the same mix as the house.
 
 ## Try it in the template editor
 
 You can play with the calculation in Home Assistant under
 **Developer tools → Template**. Paste the code below and change the five values at
-the top (kWh measured in one quarter of an hour).
+the top (kWh measured in one minute; the integration does this for every minute and
+adds the results up per quarter).
 
 ```jinja
 {% set solar_production = 0.500 | float(0) %}
@@ -87,7 +123,7 @@ the top (kWh measured in one quarter of an hour).
 {% set battery_charge = 0.00 | float(0) %}
 {% set battery_discharge = 0.200 | float(0) %}
 
-{# --- Net grid import/export per quarter --- #}
+{# --- Net grid import/export per minute --- #}
 {% set grid_net = grid_import_measured - grid_export_measured %}
 {% set grid_import = max(grid_net, 0) %}
 {% set grid_export = max(-grid_net, 0) %}

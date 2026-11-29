@@ -11,7 +11,8 @@ Every price is set on the device that is the **source** of the flow, with
 | **Solar set** | solar → home, solar → grid, solar → battery |
 | **Battery** | battery → home, battery → grid |
 
-The House device has no prices: its cost is the sum of solar, grid and battery to home.
+The House device and the consumers have no prices: the cost of the house is the sum of
+solar, grid and battery to home, and a consumer pays its share of those flows.
 With more than one solar set or battery, each one has its own prices.
 
 Per flow you can set **either** a price entity (for example a dynamic energy price
@@ -43,6 +44,9 @@ See [[Home]] for which price fits which flow.
   totals restart at 0.
 - With more than one solar set or battery, each one's share of a flow is booked at its
   own price. House = the sum of these costs.
+- A consumer pays for its share of every flow to home at the price of the solar set,
+  battery or grid it came from; the rest of the house pays for the remainder. The
+  consumers and the rest together cost exactly as much as the house.
 - The charging of a battery is priced at the price of where the energy came from
   (solar set or grid). That cost only appears in the total of the battery.
 - Negative prices give negative costs. For export flows (`solar_grid`,

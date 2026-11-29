@@ -1,8 +1,8 @@
 # Electricity Flow
 
 Electricity Flow is a Home Assistant integration that calculates how energy flows
-between **solar**, **battery**, **grid** and **home**. Every 15 minutes it determines
-how much energy went from each source to each destination, for example how much solar
+between **solar**, **battery**, **grid** and **home**. Every minute it determines
+how much energy went from each source to each destination (added up per quarter), for example how much solar
 energy was used in the house, or how much of the battery charge came from the grid.
 
 Installation and configuration are described in the

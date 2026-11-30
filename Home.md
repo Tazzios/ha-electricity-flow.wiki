@@ -27,5 +27,6 @@ or earn. Each flow can get its own price, set on the device the energy comes fro
 ## Pages
 
 - [[How the flows are calculated]]
+- [[Devices and modes]]
 - [[Sensors]]
 - [[Cost calculation]]

@@ -87,8 +87,8 @@ see that one battery charged while another discharged; that is only netted per m
 
 ## Consumers in the house
 
-A consumer is a device in the house with its own energy meter, for example a car
-charger or a heat pump. Its meter is not part of the calculation above: every minute
+A consumer (a **Device** or **Heat pump** in the integration) has its own energy
+meter, for example a car charger or a dishwasher. Its meter is not part of the calculation above: every minute
 it gets its **share of the house consumption**, with the same mix of sources as the
 house in that minute.
 
@@ -97,9 +97,11 @@ The car charger measured 1.0 kWh, half of the house, so it gets 0.75 solar → h
 0.25 grid → home. The **rest of house** gets the other half.
 
 - The consumers and the rest of the house together are always exactly the house.
-- When the consumers together measured more than the house used in a minute (timing,
-  a meter that is not accurate, or a meter outside the house), they are scaled down to
-  the house consumption and the rest of the house is 0, never negative. If a consumer
+- Meters do not report at the same moment, so in one minute the consumers can measure
+  more than the house used and less in the next. What does not fit in its own minute is
+  moved to minutes of the same quarter that have room left. Only what the consumers
+  measured more than the house over the whole quarter is left out, and the rest of the
+  house is never negative. If a consumer
   measures more than 5% too much over a whole day, a repair issue tells you so.
 - A consumer meter is spread like the other meters, over at most 5 minutes. For a
   meter that updates slowly, set **Maximum spread** on the consumer (1 to 60 minutes)
@@ -108,6 +110,8 @@ The car charger measured 1.0 kWh, half of the house, so it gets 0.75 solar → h
   quarter where it does not fit in the house it is scaled down.
 - There is no priority (for example "the car gets the solar first"): every consumer
   gets the same mix as the house.
+
+A consumer can divide its energy over modes, see [[Devices and modes]].
 
 ## Try it in the template editor
 

@@ -1,8 +1,9 @@
 # Sensors
 
 The sensors belong to the devices of the integration: **House** (created
-automatically), the **grid**, every **solar set**, every **battery** and every
-**consumer**. The entity id
+automatically), the **grid**, every **solar set**, every **battery**, every
+**device** and every **heat pump** in the house. Below, "consumer" means a device or
+heat pump. The entity id
 contains the name of the device, for example `sensor.ef_zon_balkon_price_solar_grid_day`
 for the solar set "Zon balkon". The House sensors have no device name in their id.
 Removing a device also removes its sensors.
@@ -36,6 +37,13 @@ the period and the currency sign of Home Assistant, for example
 device, for example "Day € – Zon balkon". A device whose name would give the id of a
 House sensor (for example "Rest") gets `_2` in its ids. The
 rest of the house is "Day € – Rest of house" ("Dag € – Overig huis").
+
+## kWh per day and month
+
+With **kWh sensors per day and month** switched on for a device:
+`sensor.ef_kwh_<device>_<flow>_day` / `_month`. For a consumer
+`sensor.ef_kwh_<device>_day` (what it used) and `sensor.ef_kwh_<device>_solar_day`
+(also `battery` and `grid`). Modes have their own sensors, see [[Devices and modes]].
 
 ## Diagnostic sensors
 

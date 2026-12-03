@@ -24,7 +24,9 @@ source that no other device uses yet):
 
 **Add device → Copy everything from the energy dashboard** adds the grid, all solar sets
 and all batteries of the dashboard at once (named Grid, Solar 1, Solar 2, Battery 1, ...;
-the grid only if it is not added yet). The choice only shows when there is something left
+the grid only if it is not added yet). The individual devices of the dashboard are added
+too, as devices with their own meter and their name from the dashboard; all are switched
+on in the form, switch one off to skip it. They are not checked by the warning below. The choice only shows when there is something left
 to add.
 
 **Warning**: if the kWh meters (grid import and export, solar, battery charge and

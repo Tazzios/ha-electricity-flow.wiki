@@ -11,6 +11,33 @@ The energy meter is required. Each gets its share of the house consumption (see
 [[How the flows are calculated]]). Modes divide that share further, so you can see what
 each mode used and cost. The modes together are always the total of the device.
 
+## Copying from the energy dashboard
+
+When you add a grid connection, solar set or battery, the form starts filled in with
+the meters of the Home Assistant energy dashboard (a solar set or battery gets the first
+source that no other device uses yet):
+
+- **Grid**: import and export meter, and the import price (entity or fixed price) for
+  grid to home and grid to battery.
+- **Solar set**: its meter, and the return price of the grid for solar to grid.
+- **Battery**: charge and discharge meter, and the return price for battery to grid.
+
+**Add device → Copy everything from the energy dashboard** adds the grid, all solar sets
+and all batteries of the dashboard at once (named Grid, Solar 1, Solar 2, Battery 1, ...;
+the grid only if it is not added yet). The choice only shows when there is something left
+to add.
+
+**Warning**: if the kWh meters (grid import and export, solar, battery charge and
+discharge) of the energy dashboard and of Electricity Flow differ, a message appears under
+Settings → System → Repairs, listing what is only in the dashboard or only in Electricity
+Flow. Prices are not compared. It is checked at start-up and when the dashboard changes,
+and it disappears by itself when the meters match (or you can ignore it).
+
+It is a one-time copy: later changes of the dashboard are not followed, and you can
+change every field. Without an energy dashboard, or without a source of that kind, the
+form stays empty. When changing a grid, solar set or battery, tick **Copy from the energy
+dashboard** and save to fill the form in again with the dashboard values.
+
 ## Device
 
 The first page has the name, energy meter, maximum spread and **kWh sensors per day and
